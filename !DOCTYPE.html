@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মা মনসা টিন এন্ড স্টোর</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header Section */
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.3rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #222;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav a {
+            display: inline-block;
+            color: white;
+            padding: 15px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #ff6b6b;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* About Section */
+        .about-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .about-section h2 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        /* Category Toggle Buttons */
+        .category-btn {
+            background: linear-gradient(135deg, #2a5298, #1e3c72);
+            color: white;
+            font-size: 1.3rem;
+            width: 100%;
+            text-align: left;
+            padding: 18px 25px;
+            border: none;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .category-btn:hover {
+            background: linear-gradient(135deg, #ff6b6b, #e65c5c);
+        }
+
+        .category-btn::after {
+            content: '▼';
+            font-size: 1rem;
+        }
+
+        .category-btn.active::after {
+            content: '▲';
+        }
+
+        /* Product Content Box */
+        .product-content {
+            display: none;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 0 0 8px 8px;
+            margin-top: -15px;
+            margin-bottom: 25px;
+            border: 2px solid #1e3c72;
+            border-top: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Product Gallery Grid */
+        .product-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Placeholders */
+        .image-placeholder {
+            width: 100%;
+            height: 160px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            padding: 15px;
+        }
+
+        .bg-red { background: #d32f2f; }
+        .bg-blue { background: #1976d2; }
+        .bg-green { background: #388e3c; }
+        .bg-iron { background: #616161; }
+
+        .gallery-info {
+            padding: 15px;
+            background: white;
+            flex-grow: 1;
+        }
+
+        .gallery-info h4 {
+            color: #222;
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        /* Selection Options */
+        .selection-box {
+            background: #f1f3f6;
+            padding: 12px;
+            border-top: 1px dashed #ccc;
+        }
+
+        .selection-box label {
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+            color: #444;
+        }
+
+        .selection-box select {
+            width: 100%;
+            padding: 6px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        .qty-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-container input {
+            width: 70px;
+            text-align: center;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        /* Hardware Select Box Custom Design */
+        .hardware-selection-wrapper {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px dashed #1e3c72;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .hardware-selection-wrapper label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+            color: #1e3c72;
+        }
+
+        .hardware-selection-wrapper select {
+            width: 100%;
+            padding: 10px;
+            font-size: 1rem;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-bottom: 15px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-top: 40px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .contact-info h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        .contact-info p {
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: #1e3c72;
+        }
+
+        .contact-form textarea {
+            background-color: #f9f9f9;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+
+        .contact-form button {
+            background: #25d366; /* WhatsApp Green */
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .contact-form button:hover {
+            background: #128c7e;
+        }
+
+        /* Footer */
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>মা মনসা টিন এন্ড স্টোর</h1>
+        <p>উন্নত মানের কালারিং টিন, লোহা ও হার্ডওয়্যার সামগ্রীর নির্ভরযোগ্য প্রতিষ্ঠান</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#about">পরিচিতি</a>
+        <a href="#products">আমাদের পণ্যসমূহ</a>
+        <a href="#contact">যোগাযোগ</a>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <h2>আমাদের সম্পর্কে</h2>
+            <p style="max-width: 900px; margin: 15px auto 0 auto; color: #555;">
+                স্বাগতম <strong>মা মনসা টিন এন্ড স্টোর</strong>-এ। আমরা দীর্ঘ দিন ধরে অত্যন্ত সুনামের সাথে উন্নত মানের রঙিন বা কালারিং টিন, মজবুত লোহার বার, পাইপ এবং যাবতীয় হার্ডওয়্যার পার্টস পাইকারি ও খুচরা মূল্যে বিক্রি করে আসছি।
+            </p>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products" style="margin-bottom: 40px;">
+            <h2 style="text-align: center; color: #1e3c72; margin-bottom: 30px; font-size: 2rem;">আমাদের কালেকশন (সাইজ ও পিস সিলেক্ট করুন)</h2>
+            
+            <!-- CATEGORY 1: COLOR TIN -->
+            <button class="category-btn" onclick="toggleCategory('tin-content', this)">১. কালারিং টিন (Color Tins)</button>
+            <div id="tin-content" class="product-content">
+                <div class="product-gallery">
+                    <!-- Red Tin -->
+                    <div class="gallery-item">
+                        <div class="image-placeholder bg-red">🔴 লাল কালারিং টিন</div>
+                        <div class="gallery-info">
+                            <h4>রয়্যাল রেড টিন</h4>
+                            <p>প্রি-পেইন্টেড ও জং-প্রতিরোধক।</p>
+                        </div>
+                        <div class="selection-box">
+                            <label>সাইজ সিলেক্ট করুন:</label>
+                            <select class="prod-size" onchange="updateOrderSummary()">
+                                <option value="৬ ফুট">৬ ফুট</option>
+                                <option value="৮ ফুট">৮ ফুট</option>
+                                <option value="১২ ফুট">১২ ফুট</option>
+                                <option value="২০ ফুট">২০ ফুট</option>
+                            </select>
+                            <div class="qty-container">
+                                <label>পরিমাণ (পিস):</label>
+                                <input type="number" class="prod-qty" min="0" value="0" onchange="updateOrderSummary()" oninput="updateOrderSummary()">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Blue Tin -->
+                    <div class="gallery-item">
+                        <div class="image-placeholder bg-blue">🔵 নীল কালারিং টিন</div>
+                        <div class="gallery-info">
+                            <h4>ডিপ ব্লু টিন</h4>
+                            <p>আধুনিক ও দীর্ঘস্থায়ী কোয়ালিটি।</p>
+                        </div>
+                        <div class="selection-box">
+                            <label>সাইজ সিলেক্ট করুন:</label>
+                            <select class="prod-size" onchange="updateOrderSummary()">
+                                <option value="৬ ফুট">৬ ফুট</option>
+                                <option value="৮ ফুট">৮ ফুট</option>
+                                <option value="১২ ফুট">১২ ফুট</option>
+                                <option value="২০ ফুট">২০ ফুট</option>
+                            </select>
+                            <div class="qty-container">
+                                <label>পরিমাণ (পিস):</label>
+                                <input type="number" class="prod-qty" min="0" value="0" onchange="updateOrderSummary()" oninput="updateOrderSummary()">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Green Tin -->
+                    <div class="gallery-item">
+                        <div class="image-placeholder bg-green">🟢 সবুজ কালারিং টিন</div>
+                        <div class="gallery-info">
+                            <h4>লিফ গ্রিন টিন</h4>
+                            <p>পাকা বাড়ির ছাদের জন্য দারুণ টেকসই।</p>
+                        </div>
+                        <div class="selection-box">
+                            <label>সাইজ সিলেক্ট করুন:</label>
+                            <select class="prod-size" onchange="updateOrderSummary()">
+                                <option value="৬ ফুট">৬ ফুট</option>
+                                <option value="৮ ফুট">৮ ফুট</option>
+                                <option value="১২ ফুট">১২ ফুট</option>
+                                <option value="২০ ফুট">২০ ফুট</option>
+                            </select>
+                            <div class="qty-container">
+                                <label>পরিমাণ (পিস):</label>
+                                <input type="number" class="prod-qty" min="0" value="0" onchange="updateOrderSummary()" oninput="updateOrderSummary()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORY 2: IRON BARS -->
+            <button class="category-btn" onclick="toggleCategory('iron-content', this)">২. লোহার বার ও পাইপ (Iron Bars & Pipes)</button>
+            <div id="iron-content" class="product-content">
+                <div class="product-gallery">
+                    <!-- Rod -->
+                    <div class="gallery-item">
+                        <div class="image-placeholder bg-iron">⛓️ কনস্ট্রাকশন রড</div>
+                        <div class="gallery-info">
+                            <h4>টিএমটি বার / রড</h4>
+                            <p>১০০% খাঁটি ও মজবুত রড।</p>
+                        </div>
+                        <div class="selection-box">
+                            <label>সাইজ:</label>
+                            <select class="prod-size" disabled>
+                                <option value="২০ ফুট">২০ ফুট</option>
+                            </select>
+                            <div class="qty-container">
+                                <label>পরিমাণ (পিস):</label>
+                                <input type="number" class="prod-qty" min="0" value="0" onchange="updateOrderSummary()" oninput="updateOrderSummary()">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Square Bar -->
+                    <div class="gallery-item">
+                        <div class="image-placeholder bg-iron">⬜ স্কয়ার বার</div>
+                        <div class="gallery-info">
+                            <h4>লোহার স্কয়ার বার</h4>
+                            <p>গ্রিল ও গেট তৈরির জন্য পারফেক্ট।</p>
+                        </div>
+                        <div class="selection-box">
+                            <label>সাইজ:</label>
+                            <select class="prod-size" disabled>
+                                <option value="২০ ফুট">২০ ফুট</option>
+                            </select>
+                            <div class="qty-container">
+                                <label>পরিমাণ (পিস):</label>
+                                <input type="number" class="prod-qty" min="0" value="0" onchange="updateOrderSummary()" oninput="updateOrderSummary()">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Pipe -->
+                    <div class="gallery-item">
+                        <div class="image-placeholder bg-iron">⭕ লোহার পাইপ</div>
+                        <div class="gallery-info">
+                            <h4>গোল ও চৌকো পাইপ</h4>
+                            <p>বিভিন্ন ডায়ামিটারের হেভি পাইপ।</p>
+                        </div>
+                        <div class="selection-box">
+                            <label>সাইজ:</label>
+                            <select class="prod-size" disabled>
+                                <option value="২০ ফুট">২০ ফুট</option>
+                            </select>
+                            <div class="qty-container">
+                                <label>পরিমাণ (পিস):</label>
+                                <input type="number" class="prod-qty" min="0" value="0" onchange="updateOrderSummary()" oninput="updateOrderSummary()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORY 3: HARDWARE (Updated to Selection Mode Only) -->
+            <button class="category-btn" onclick="toggleCategory('hardware-content', this)">৩. হার্ডওয়্যার সমগ্র (Hardware Items)</button>
+            <div id="hardware-content" class="product-content">
+                <div class="hardware-selection-wrapper">
+                    <p style="font-size: 0.95rem; color: #666; margin-bottom: 15px; text-align: center;">নিচের তালিকা থেকে আপনার প্রয়োজনীয় হার্ডওয়্যার আইটেম ও পরিমাণ বেছে নিন:</p>
+                    
+                    <label for="hardware-item-select">মাল/সামগ্রী সিলেক্ট করুন:</label>
+                    <select id="hardware-item-select" onchange="updateOrderSummary()">
+                        <option value="">-- আইটেম বেছে নিন --</option>
+                        <option value="টিন ফিটিং স্ক্রু ও ওয়াশার">টিন ফিটিং স্ক্রু ও ওয়াশার</option>
+                        <option value="সব সাইজের নাট-বল্টু">সব সাইজের নাট-বল্টু</option>
+                        <option value="উন্নত মানের হাতুড়ি">উন্নত মানের হাতুড়ি</option>
+                        <option value="লোহার সাবল ও কাটার">লোহার সাবল ও কাটার</option>
+                        <option value="মজবুত তালা (Locks)">মজবুত তালা (Locks)</option>
+                        <option value="দরজা-জানালার কব্জা ও ছিটকিনি">দরজা-জানালার কব্জা ও ছিটকিনি</option>
+                        <option value="মেজারমেন্ট টেপ ও অন্যান্য টুলস">মেজারমেন্ট টেপ ও অন্যান্য টুলস</option>
+                    </select>
+                    
+                    <div class="qty-container" style="justify-content: flex-start; margin-top: 10px;">
+                        <label style="margin-bottom: 0; margin-right: 10px;">পরিমাণ (পিস/প্যাকেট):</label>
+                        <input type="number" id="hardware-qty" min="0" value="0" onchange="updateOrderSummary()" oninput="updateOrderSummary()">
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Contact & Order Section -->
+        <section id="contact" class="contact-section">
+            <h2 style="color: #1e3c72; text-align: center;">অর্ডার ও যোগাযোগ ফর্ম</h2>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>দোকানের ঠিকানা</h3>
+                    <p><strong>ঠিকানা:</strong> ফুলিয়া, খামারপাড়া মোড়, (তাহেরপুর রোড), পশ্চিমবঙ্গ</p>
+                    <p><strong>মোবাইল:</strong> +৯১ 8670292296</p>
+                    <p><strong>সময়সূচী:</strong> সকাল ৯:০০ টা থেকে রাত ৯:০০ টা পর্যন্ত</p>
+                </div>
+
+                <!-- Form Connected to WhatsApp -->
+                <div class="contact-form">
+                    <h3>আপনার বিবরণ দিন</h3>
+                    <form onsubmit="sendToWhatsApp(event)">
+                        <input type="text" id="cust-name" placeholder="আপনার নাম" required>
+                        <input type="tel" id="cust-phone" placeholder="আপনার মোবাইল নম্বর" required>
+                        <input type="text" id="cust-address" placeholder="আপনার সম্পূর্ণ ঠিকানা" required>
+                        
+                        <label style="font-weight: bold; color: #1e3c72; display:block; margin-bottom: 5px;">আপনার পছন্দ করা জিনিসের তালিকা:</label>
+                        <textarea id="order-summary" rows="6" readonly placeholder="উপরের পণ্য থেকে সাইজ ও পিস সিলেক্ট করলে এখানে স্বয়ংক্রিয়ভাবে তালিকা তৈরি হবে..."></textarea>
+                        
+                        <button type="submit">💬 হোয়াটসঅ্যাপে অর্ডার পাঠান</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; ২০২৬ মা মনসা টিন এন্ড স্টোর। সর্বস্বত্ব সংরক্ষিত।</p>
+    </footer>
+
+    <!-- JavaScript for Toggle, Auto-Summary, and WhatsApp Routing -->
+    <script>
+        function toggleCategory(id, btn) {
+            var content = document.getElementById(id);
+            if (content.style.display === "block") {
+                content.style.display = "none";
+                btn.classList.remove("active");
+            } else {
+                content.style.display = "block";
+                btn.classList.add("active");
+            }
+        }
+
+        function updateOrderSummary() {
+            var summaryText = "";
+            
+            // 1. Process Tin and Iron items from Cards
+            var items = document.querySelectorAll('.gallery-item');
+            items.forEach(function(item) {
+                var productName = item.querySelector('h4').innerText;
+                var sizeSelect = item.querySelector('.prod-size');
+                var qtyInput = item.querySelector('.prod-qty');
+                
+                var size = sizeSelect ? sizeSelect.value : "";
+                var qty = qtyInput ? parseInt(qtyInput.value) : 0;
+                
+                if (qty > 0) {
+                    if(size && size !== "স্ট্যান্ডার্ড") {
+                        summaryText += "- " + productName + " (" + size + ") = " + qty + " পিস\n";
+                    } else {
+                        summaryText += "- " + productName + " = " + qty + " পিস\n";
+                    }
+                }
+            });
+            
+            // 2. Process Selected Hardware Item
+            var hwSelect = document.getElementById('hardware-item-select');
+            var hwQtyInput = document.getElementById('hardware-qty');
+            
+            var hwItem = hwSelect ? hwSelect.value : "";
+            var hwQty = hwQtyInput ? parseInt(hwQtyInput.value) : 0;
+            
+            if (hwItem !== "" && hwQty > 0) {
+                summaryText += "- " + hwItem + " = " + hwQty + " পিস/প্যাকেট\n";
+            }
+            
+            // Render to Textarea
+            var summaryBox = document.getElementById('order-summary');
+            if (summaryText !== "") {
+                summaryBox.value = summaryText;
+            } else {
+                summaryBox.value = "";
+            }
+        }
+
+        function sendToWhatsApp(event) {
+            event.preventDefault(); 
+            
+            var myPhoneNumber = "918670292296"; 
+            
+            var name = document.getElementById('cust-name').value;
+            var phone = document.getElementById('cust-phone').value;
+            var address = document.getElementById('cust-address').value;
+            var summary = document.getElementById('order-summary').value;
+            
+            if (summary.trim() === "") {
+                alert("অনুগ্রহ করে উপর থেকে অন্তত ১টি পণ্যের পরিমাণ (পিস) সিলেক্ট করুন!");
+                return;
+            }
+            
+            var message = "*নতুন অর্ডার এসেছে (মা মনসা টিন এন্ড স্টোর)*\n\n" +
+                          "*কাস্টমারের নাম:* " + name + "\n" +
+                          "*মোবাইল নম্বর:* " + phone + "\n" +
+                          "*ঠিকানা:* " + address + "\n\n" +
+                          "*পণ্যের তালিকা:*\n" + summary;
+            
+            var whatsappURL = "https://api.whatsapp.com/send?phone=" + myPhoneNumber + "&text=" + encodeURIComponent(message);
+            window.open(whatsappURL, '_blank');
+        }
+    </script>
+
+</body>
+</html>
